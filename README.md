@@ -4,17 +4,25 @@ Self-hosted project management for a small office. One server process, one SQLit
 file, and a React client the server hands out itself. No cloud services, no
 accounts with anyone, nothing to pay for.
 
+**Try it:** [live demo](https://officepm-demo.onrender.com), sign in as
+`maya.okafor@officepm.demo` / `demo-password`. It resets nightly, and the first load can
+take up to two minutes while the free host wakes up.
+
+**Run your own:** clone it, set `PM_TOKEN` and `ADMIN_PASSWORD` in `.env`, then
+`docker compose up -d --build` ([With Docker](#with-docker)).
+
 It runs five workflow methodologies (Kanban, Scrum, Scrumban, Shape Up,
 Waterfall), an opt-in agile layer on any of them, and GitHub webhooks that move
 tickets on PR open, deploy and release, so engineering status updates itself.
 
-![Board](docs/board.png)
+![Signing in, dragging a ticket across a Kanban board, then switching to a Scrum board](docs/demo.gif)
 
-> **This is v2**, a TypeScript rewrite: `apps/server` (Hono, Drizzle, SQLite),
-> `apps/web` (React), `packages/shared` (the Zod contract both sides import). The
-> original v1 is no longer in the tree (it lives in git history, last at commit `5b25841`),
-> and v2 opens a v1 `pm.db` as it is. Status of the rewrite and what is left before it
-> replaces v1 is in [docs/ARCHITECTURE-PLAN.md](docs/ARCHITECTURE-PLAN.md).
+> **v2.0.0 (released 2026-11-15) is what is on `main`.** It is a TypeScript rewrite:
+> `apps/server` (Hono, Drizzle, SQLite), `apps/web` (React), `packages/shared` (the Zod
+> contract both sides import). The original v1 is no longer in the tree (it lives in git
+> history, last at commit `5b25841`), and v2 opens a v1 `pm.db` as it is; see
+> [Upgrading from v1](#upgrading-from-v1). The design notes for each phase of the rewrite
+> are in [docs/ARCHITECTURE-PLAN.md](docs/ARCHITECTURE-PLAN.md).
 
 ## Quick start
 
