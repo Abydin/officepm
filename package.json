@@ -1,6 +1,6 @@
 {
   "name": "officepm",
-  "version": "2.0.0-alpha.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Self-hosted project management for a small office.",
   "packageManager": "pnpm@10.34.9",
